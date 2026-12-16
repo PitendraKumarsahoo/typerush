@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly scoped driver profile and career telemetry without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "rankTitle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "totalRaces": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "bestWpm": { "type": "number" },
+        "avgWpm": { "type": "number" },
+        "avgAccuracy": { "type": "number" },
+        "totalCharsTyped": { "type": "integer" },
+        "totalTimeSeconds": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "lastRaceDate": { "type": "string", "maxLength": 20 },
+        "selectedVehicleId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownedVehicleIds": { "type": "array", "description": "Bounded <= 24 owned vehicle IDs" },
+        "vehicleCustomizations": { "type": "object" },
+        "unlockedAchievementIds": { "type": "array", "description": "Bounded <= 40 unlocked achievement IDs" },
+        "charMistakeCounts": { "type": "object" },
+        "charSpeedStats": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "rankTitle",
+        "level",
+        "xp",
+        "coins",
+        "totalRaces",
+        "wins",
+        "losses",
+        "bestWpm",
+        "avgWpm",
+        "avgAccuracy",
+        "totalCharsTyped",
+        "totalTimeSeconds",
+        "currentStreak",
+        "longestStreak",
+        "selectedVehicleId",
+        "ownedVehicleIds",
+        "vehicleCustomizations",
+        "unlockedAchievementIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private user PII and preferences strictly restricted to account owner",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "settings": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "settings", "updatedAt"]
+    },
+    "RaceSessionRecord": {
+      "title": "RaceSessionRecord",
+      "description": "Completed typing race or practice session telemetry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["race", "practice"] },
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "vehicleCategory": { "type": "string", "enum": ["car", "train", "bike", "bus"] },
+        "opponentType": { "type": "string", "enum": ["cpu", "ghost", "multiplayer", "solo"] },
+        "opponentName": { "type": "string", "maxLength": 60 },
+        "difficulty": { "type": "string", "maxLength": 32 },
+        "durationSeconds": { "type": "integer" },
+        "textCategory": { "type": "string", "maxLength": 48 },
+        "outcome": { "type": "string", "enum": ["win", "loss", "completed"] },
+        "netWpm": { "type": "number" },
+        "grossWpm": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "cpm": { "type": "number" },
+        "consistency": { "type": "number" },
+        "correctChars": { "type": "integer" },
+        "incorrectChars": { "type": "integer" },
+        "correctWords": { "type": "integer" },
+        "incorrectWords": { "type": "integer" },
+        "errorCount": { "type": "integer" },
+        "completionTimeSeconds": { "type": "number" },
+        "xpEarned": { "type": "integer" },
+        "coinsEarned": { "type": "integer" },
+        "wpmTimeline": { "type": "array" },
+        "mistypedWords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mode",
+        "vehicleId",
+        "vehicleCategory",
+        "opponentType",
+        "opponentName",
+        "difficulty",
+        "durationSeconds",
+        "textCategory",
+        "outcome",
+        "netWpm",
+        "grossWpm",
+        "accuracy",
+        "cpm",
+        "consistency",
+        "correctChars",
+        "incorrectChars",
+        "correctWords",
+        "incorrectWords",
+        "errorCount",
+        "completionTimeSeconds",
+        "xpEarned",
+        "coinsEarned",
+        "wpmTimeline",
+        "mistypedWords",
+        "createdAt"
+      ]
+    },
+    "DailyChallengeProgress": {
+      "title": "DailyChallengeProgress",
+      "description": "User progress on daily typing missions for a specific calendar date",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "racesCompleted": { "type": "integer" },
+        "bestWpmToday": { "type": "number" },
+        "bestAccuracyToday": { "type": "number" },
+        "practiceSecondsToday": { "type": "integer" },
+        "accuracyChallengesCompleted": { "type": "integer" },
+        "claimedMissionIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "dateKey",
+        "userId",
+        "racesCompleted",
+        "bestWpmToday",
+        "bestAccuracyToday",
+        "practiceSecondsToday",
+        "accuracyChallengesCompleted",
+        "claimedMissionIds",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public competitive leaderboard record containing no PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "bestWpm": { "type": "number" },
+        "avgAccuracy": { "type": "number" },
+        "wins": { "type": "integer" },
+        "totalRaces": { "type": "integer" },
+        "level": { "type": "integer" },
+        "selectedVehicleId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "bestWpm",
+        "avgAccuracy",
+        "wins",
+        "totalRaces",
+        "level",
+        "selectedVehicleId",
+        "isPublic",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User career profile, stats, owned vehicles, and customizations (owner read/write)"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private PII and user preferences strictly isolated to the owner"
+    },
+    "/users/{userId}/races/{raceId}": {
+      "schema": { "$ref": "#/entities/RaceSessionRecord" },
+      "description": "Immutable race and practice session history owned by user"
+    },
+    "/users/{userId}/dailyChallenges/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyChallengeProgress" },
+      "description": "Daily mission counters and claimed rewards per date"
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public verified driver standings without PII"
+    }
+  }
+}

@@ -1,0 +1,286 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection probe document
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // --- Primitive Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(dateKey) {
+      return dateKey is string && dateKey.size() == 10 && dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'rankTitle', 'level', 'xp', 'coins',
+        'totalRaces', 'wins', 'losses', 'bestWpm', 'avgWpm', 'avgAccuracy',
+        'totalCharsTyped', 'totalTimeSeconds', 'currentStreak', 'longestStreak',
+        'selectedVehicleId', 'ownedVehicleIds', 'vehicleCustomizations',
+        'unlockedAchievementIds', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'photoURL', 'rankTitle', 'level', 'xp', 'coins',
+        'totalRaces', 'wins', 'losses', 'bestWpm', 'avgWpm', 'avgAccuracy',
+        'totalCharsTyped', 'totalTimeSeconds', 'currentStreak', 'longestStreak',
+        'lastRaceDate', 'selectedVehicleId', 'ownedVehicleIds', 'vehicleCustomizations',
+        'unlockedAchievementIds', 'charMistakeCounts', 'charSpeedStats',
+        'createdAt', 'updatedAt'
+      ])
+      && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+      && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+      && data.rankTitle is string && data.rankTitle.size() >= 1 && data.rankTitle.size() <= 40
+      && data.level is int && data.level >= 1 && data.level <= 500
+      && data.xp is int && data.xp >= 0 && data.xp <= 100000000
+      && data.coins is int && data.coins >= 0 && data.coins <= 100000000
+      && data.totalRaces is int && data.totalRaces >= 0 && data.totalRaces <= 1000000
+      && data.wins is int && data.wins >= 0 && data.wins <= data.totalRaces
+      && data.losses is int && data.losses >= 0 && data.losses <= data.totalRaces
+      && data.bestWpm is number && data.bestWpm >= 0 && data.bestWpm <= 320
+      && data.avgWpm is number && data.avgWpm >= 0 && data.avgWpm <= 320
+      && data.avgAccuracy is number && data.avgAccuracy >= 0 && data.avgAccuracy <= 100
+      && data.totalCharsTyped is int && data.totalCharsTyped >= 0 && data.totalCharsTyped <= 1000000000
+      && data.totalTimeSeconds is int && data.totalTimeSeconds >= 0 && data.totalTimeSeconds <= 1000000000
+      && data.currentStreak is int && data.currentStreak >= 0 && data.currentStreak <= 10000
+      && data.longestStreak is int && data.longestStreak >= 0 && data.longestStreak <= 10000
+      && (!('lastRaceDate' in data) || (data.lastRaceDate is string && data.lastRaceDate.size() <= 20))
+      && data.selectedVehicleId is string && isValidId(data.selectedVehicleId) && data.selectedVehicleId.size() <= 64
+      && data.ownedVehicleIds is list && data.ownedVehicleIds.size() >= 1 && data.ownedVehicleIds.size() <= 24 && data.ownedVehicleIds[0] is string
+      && data.vehicleCustomizations is map && data.vehicleCustomizations.size() <= 24
+      && data.unlockedAchievementIds is list && data.unlockedAchievementIds.size() <= 40 && (data.unlockedAchievementIds.size() == 0 || data.unlockedAchievementIds[0] is string)
+      && (!('charMistakeCounts' in data) || (data.charMistakeCounts is map && data.charMistakeCounts.size() <= 100))
+      && (!('charSpeedStats' in data) || (data.charSpeedStats is map && data.charSpeedStats.size() <= 100))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateAccount(data) {
+      return data.keys().hasAll(['uid', 'settings', 'updatedAt'])
+      && data.keys().hasOnly(['uid', 'email', 'settings', 'updatedAt'])
+      && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+      && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+      && data.settings is map && data.settings.size() <= 20
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidRaceSession(data, userId, raceId) {
+      return data.keys().hasAll([
+        'id', 'userId', 'mode', 'vehicleId', 'vehicleCategory', 'opponentType',
+        'opponentName', 'difficulty', 'durationSeconds', 'textCategory', 'outcome',
+        'netWpm', 'grossWpm', 'accuracy', 'cpm', 'consistency',
+        'correctChars', 'incorrectChars', 'correctWords', 'incorrectWords',
+        'errorCount', 'completionTimeSeconds', 'xpEarned', 'coinsEarned',
+        'wpmTimeline', 'mistypedWords', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'userId', 'mode', 'vehicleId', 'vehicleCategory', 'opponentType',
+        'opponentName', 'difficulty', 'durationSeconds', 'textCategory', 'outcome',
+        'netWpm', 'grossWpm', 'accuracy', 'cpm', 'consistency',
+        'correctChars', 'incorrectChars', 'correctWords', 'incorrectWords',
+        'errorCount', 'completionTimeSeconds', 'xpEarned', 'coinsEarned',
+        'wpmTimeline', 'mistypedWords', 'createdAt'
+      ])
+      && data.id == raceId && isValidId(data.id)
+      && data.userId == userId && data.userId == request.auth.uid
+      && data.mode in ['race', 'practice']
+      && data.vehicleId is string && isValidId(data.vehicleId) && data.vehicleId.size() <= 64
+      && data.vehicleCategory in ['car', 'train', 'bike', 'bus']
+      && data.opponentType in ['cpu', 'ghost', 'multiplayer', 'solo']
+      && data.opponentName is string && data.opponentName.size() >= 1 && data.opponentName.size() <= 60
+      && data.difficulty is string && data.difficulty.size() >= 1 && data.difficulty.size() <= 32
+      && data.durationSeconds is int && data.durationSeconds >= 5 && data.durationSeconds <= 3600
+      && data.textCategory is string && data.textCategory.size() >= 1 && data.textCategory.size() <= 48
+      && data.outcome in ['win', 'loss', 'completed']
+      && data.netWpm is number && data.netWpm >= 0 && data.netWpm <= 320
+      && data.grossWpm is number && data.grossWpm >= 0 && data.grossWpm <= 350
+      && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+      && data.cpm is number && data.cpm >= 0 && data.cpm <= 1750
+      && data.consistency is number && data.consistency >= 0 && data.consistency <= 100
+      && data.correctChars is int && data.correctChars >= 0 && data.correctChars <= 100000
+      && data.incorrectChars is int && data.incorrectChars >= 0 && data.incorrectChars <= 100000
+      && data.correctWords is int && data.correctWords >= 0 && data.correctWords <= 20000
+      && data.incorrectWords is int && data.incorrectWords >= 0 && data.incorrectWords <= 20000
+      && data.errorCount is int && data.errorCount >= 0 && data.errorCount <= 100000
+      && data.completionTimeSeconds is number && data.completionTimeSeconds >= 0 && data.completionTimeSeconds <= 3600
+      && data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 5000
+      && data.coinsEarned is int && data.coinsEarned >= 0 && data.coinsEarned <= 2500
+      && data.wpmTimeline is list && data.wpmTimeline.size() <= 120 && (data.wpmTimeline.size() == 0 || data.wpmTimeline[0] is number)
+      && data.mistypedWords is list && data.mistypedWords.size() <= 20 && (data.mistypedWords.size() == 0 || data.mistypedWords[0] is string)
+      && data.createdAt is timestamp;
+    }
+
+    function isValidDailyChallenge(data, userId, dateKey) {
+      return data.keys().hasAll([
+        'dateKey', 'userId', 'racesCompleted', 'bestWpmToday',
+        'bestAccuracyToday', 'practiceSecondsToday', 'accuracyChallengesCompleted',
+        'claimedMissionIds', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'dateKey', 'userId', 'racesCompleted', 'bestWpmToday',
+        'bestAccuracyToday', 'practiceSecondsToday', 'accuracyChallengesCompleted',
+        'claimedMissionIds', 'updatedAt'
+      ])
+      && data.dateKey == dateKey && isValidDateKey(data.dateKey)
+      && data.userId == userId && data.userId == request.auth.uid
+      && data.racesCompleted is int && data.racesCompleted >= 0 && data.racesCompleted <= 500
+      && data.bestWpmToday is number && data.bestWpmToday >= 0 && data.bestWpmToday <= 320
+      && data.bestAccuracyToday is number && data.bestAccuracyToday >= 0 && data.bestAccuracyToday <= 100
+      && data.practiceSecondsToday is int && data.practiceSecondsToday >= 0 && data.practiceSecondsToday <= 86400
+      && data.accuracyChallengesCompleted is int && data.accuracyChallengesCompleted >= 0 && data.accuracyChallengesCompleted <= 500
+      && data.claimedMissionIds is list && data.claimedMissionIds.size() <= 10 && (data.claimedMissionIds.size() == 0 || data.claimedMissionIds[0] is string)
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'bestWpm', 'avgAccuracy', 'wins',
+        'totalRaces', 'level', 'selectedVehicleId', 'isPublic', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'photoURL', 'bestWpm', 'avgAccuracy', 'wins',
+        'totalRaces', 'level', 'selectedVehicleId', 'isPublic', 'updatedAt'
+      ])
+      && data.uid == userId && data.uid == request.auth.uid && isValidId(data.uid)
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+      && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+      && data.bestWpm is number && data.bestWpm >= 0 && data.bestWpm <= 320
+      && data.avgAccuracy is number && data.avgAccuracy >= 0 && data.avgAccuracy <= 100
+      && data.wins is int && data.wins >= 0 && data.wins <= data.totalRaces
+      && data.totalRaces is int && data.totalRaces >= 0 && data.totalRaces <= 1000000
+      && data.level is int && data.level >= 1 && data.level <= 500
+      && data.selectedVehicleId is string && isValidId(data.selectedVehicleId) && data.selectedVehicleId.size() <= 64
+      && data.isPublic == true
+      && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if isSignedIn() && existing().uid == request.auth.uid;
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'rankTitle', 'level', 'xp', 'coins',
+          'totalRaces', 'wins', 'losses', 'bestWpm', 'avgWpm', 'avgAccuracy',
+          'totalCharsTyped', 'totalTimeSeconds', 'currentStreak', 'longestStreak',
+          'lastRaceDate', 'selectedVehicleId', 'ownedVehicleIds', 'vehicleCustomizations',
+          'unlockedAchievementIds', 'charMistakeCounts', 'charSpeedStats', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedUser() && isOwner(userId);
+
+      // Private PII & Preferences Subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().uid == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(docId)
+          && isVerifiedUser() && isOwner(userId)
+          && isValidPrivateAccount(incoming())
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(docId)
+          && isVerifiedUser() && isOwner(userId)
+          && isValidPrivateAccount(incoming())
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'settings', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && isVerifiedUser() && isOwner(userId);
+      }
+
+      // Race & Practice History Subcollection (Immutable after creation)
+      match /races/{raceId} {
+        allow get: if isValidId(userId) && isValidId(raceId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(raceId)
+          && isVerifiedUser() && isOwner(userId)
+          && isValidRaceSession(incoming(), userId, raceId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(raceId) && isVerifiedUser() && isOwner(userId);
+      }
+
+      // Daily Mission Progress Subcollection
+      match /dailyChallenges/{dateKey} {
+        allow get: if isValidId(userId) && isValidDateKey(dateKey) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidDateKey(dateKey)
+          && isVerifiedUser() && isOwner(userId)
+          && isValidDailyChallenge(incoming(), userId, dateKey)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidDateKey(dateKey)
+          && isVerifiedUser() && isOwner(userId)
+          && isValidDailyChallenge(incoming(), userId, dateKey)
+          && incoming().dateKey == existing().dateKey
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'racesCompleted', 'bestWpmToday', 'bestAccuracyToday',
+            'practiceSecondsToday', 'accuracyChallengesCompleted',
+            'claimedMissionIds', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidDateKey(dateKey) && isVerifiedUser() && isOwner(userId);
+      }
+    }
+
+    // Public Non-PII Leaderboard Standings
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && existing().isPublic == true;
+      allow list: if existing().bestWpm >= 0;
+      allow create: if isValidId(userId)
+        && isVerifiedUser() && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser() && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'photoURL', 'bestWpm', 'avgAccuracy', 'wins',
+          'totalRaces', 'level', 'selectedVehicleId', 'isPublic', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isVerifiedUser() && isOwner(userId);
+    }
+  }
+}

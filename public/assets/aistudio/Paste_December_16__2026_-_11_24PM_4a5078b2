@@ -1,0 +1,860 @@
+Your idea has strong potential. I recommend building it as a **premium typing-racing game**, not another ordinary typing test website.
+
+The main concept should be:
+
+**Improve your typing speed by racing vehicles. The faster and more accurately you type, the faster your vehicle moves. Reach the finish line before your opponent!**
+
+I researched the major typing platforms, including Monkeytype, Nitro Type, TypeRacer, Keybr, TypingClub and 10FastFingers. Each has something worth learning from, but your application should combine their strongest features into one racing-focused experience.
+
+# **1. Research: What existing platforms do well**
+
+[Apostrophe recognized as error when using the US international keyboard · Issue #1701 · monkeytypegame/monkeytype · GitHub](https://images.openai.com/static-rsc-4/8J54WdGDXv07VYCwgJu7RPZr6J-CnNvnJUh52_AhjxyTWhXv70eE5BJyztyV_5bu_vGSKqpfRKhXyCPzTyb08TNOkDDQR9q5FOROU7qlb85eRQyQBlTccSm330JNdU28mp9kNK215-NKx44grPbPz54DEgPtBNQfl0er1aoGVwE?purpose=inline)
+
+**Monkeytype**
+
+Excellent typing interface, live WPM, accuracy, multiple test durations, custom text, themes and personal statistics.
+
+**Take:** Professional typing engine and detailed result analysis.
+
+[Visit Monkeytype](https://monkeytype.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://github.com\&sz=32)
+
+GitHub+1
+
+
+
+[Back 2 School 2022: History Class is Now in Session! - News | Nitro Type](https://images.openai.com/static-rsc-4/sO5vLkaAqEL-baOMqz7R3o4WIsaKuBUTQqJR4f_Qezbqfi9Mbsh8wu956dwo_McxjFpa562Z8NNeaUgLsY4chkqB3svan_x3Lo5qKXK3x70FpZcDC_RstfZuaqD--m1XJ84ixJEdJvYG-e23uOwT_8kVJ6i4L5VzGvIAYHbimaY?purpose=inline)
+
+**Nitro Type**
+
+Racing cars, competitive gameplay, vehicle customization and rewards.
+
+**Take:** Vehicle racing, garage, rewards and progression.
+
+[Visit Nitro Type](https://www.nitrotype.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.typesprint.io\&sz=32)
+
+TypeSprint+1
+
+
+
+[How to play TypeRacer! – TeachMe](https://images.openai.com/static-rsc-4/WGOZYFf36I3KcPwYW6wvTlY4I6hYmyK-QYfFh_3Rf70K4_GCHoRHYBMmJb1TxMJz1tlbsH-BKPW696EnzF4gXQ9AjNraX7oN6b5Qw5vqttQ_Qnv9hxaDFV8v62AZ1VcFt1WipkC7XwsKmOQJxqXL4ZkbAMGfuBv91ZGnZAehY7U?purpose=inline)
+
+**TypeRacer**
+
+Competitive typing races using real text passages, with multiplayer competition.
+
+**Take:** Race challenges, opponent comparison and real competition.
+
+[Visit TypeRacer](https://play.typeracer.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.typesprint.io\&sz=32)
+
+TypeSprint+1
+
+
+
+[How to learn Touchtyping | Chaitanya's blog](https://images.openai.com/static-rsc-4/aNBnx6vEseVck4sXGoMgT3RwPOdgtRwJWJ2xMIUY2-ZWa5isqlOAdMPt4ZMO9IbKqNX4AD4RbwO_D7qksQzYFYtsqUeWSEvq5HZZezY2-upULPoGwhjZ47j7bQbrdISxd-8R19Wz1i8gXeBGg3ju2yYFWtM3dYOrLv_kMhXJR1g?purpose=inline)
+
+**Keybr**
+
+Adaptive exercises that focus on weak letters and typing mistakes.
+
+**Take:** Personalized practice and skill-based difficulty.
+
+[Visit Keybr](https://www.keybr.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://typingpractice.ai\&sz=32)
+
+TypingPractice.ai+1
+
+
+
+[ฝึกพิมพ์เร็ว ไทย-อังกฤษ กับเว็บไซต์เหล่านี้สิ รับรองพิมพ์คล่องขึ้นแน่นอน](https://images.openai.com/static-rsc-4/CVgQA6t-rMvAMxlX136ItuZv0C2kCbz8GzB0O6Npi89A-awppfmHdybnDstZ5MRE9oB_eceR5ZV9tvgjPlrnBO02Zv6-hOW5gxpUJsUzd9ax8hRPvj3kjy8ACJo9ZkIiG59KHed82FkkyyP9vakrlm-Q7bOb3Sa61OcbYSpkqS8?purpose=inline)
+
+**TypingClub**
+
+Lessons, achievements, levels and structured learning.
+
+**Take:** Beginner-to-advanced progression and achievements.
+
+[Visit TypingClub](https://www.typingclub.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://presspace.org\&sz=32)
+
+Presspace+1
+
+
+
+[Bye, bye 10FastFingers! Hello, Monkeytype! - DEV Community](https://images.openai.com/static-rsc-4/1Xwp3I2zOpn8la9OyuGyQSeRetMcrVm5HXmaePTlWd7tVbxk3fvKJHS-p8Ni_oEREikkRWoNBJb-tA4VaKcsY7I6aQBrVnxDXfvF02G7t32nXK7-w550OseoHxTeZ-QeVT6Qwn0UUkCV2Wb9lQl1M_x3vzbaSA-UBspTc5kSk38?purpose=inline)
+
+**10FastFingers**
+
+Fast typing tests, common words, competitions and language support.
+
+**Take:** Quick challenges and competitive scoreboards.
+
+[Visit 10FastFingers](https://10fastfingers.com/?utm_source=chatgpt.com) ·&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://presspace.org\&sz=32)
+
+Presspace+1
+
+
+
+## **2. The winning combination for your application**
+
+I would combine these ideas into one product, with racing as its identity.
+
+Recommended product concept
+
+# **TYPE RUSH**
+
+## Race your fingers. Rule the road.
+
+A typing improvement platform powered by competitive vehicle racing.
+
+[From NASCAR to New Islands, The Crew Motorfest Is Going All-In for Year 3 on PS5, PS4 | Push Square](https://images.openai.com/static-rsc-4/1Jyb84WuZ2kn4k9bS6eqewt7Q92pHKrmtSQ7fITXYObhOzS0MUb98N5q6w2ffE9dvTcyuIOlxGrIdMPPJM4ErEokC2p4B8eOwSTNatuEcPQU7sXnV9GLtMdvz0PI4lMA0eA-Wd1672pNkXEIhfpc74igNrwYVpzQakRGSKizIr4?purpose=inline)
+
+[pushsquare.com](https://www.pushsquare.com/news/2025/10/from-nascar-to-new-islands-the-crew-motorfest-is-going-all-in-for-year-3-on-ps5-ps4?utm_source=chatgpt.com)
+
+**Train Race**
+
+Long-distance typing challenge.
+
+**Car Race**
+
+Fast competitive racing.
+
+**Bike Race**
+
+Quick reaction challenges.
+
+**Bus Race**
+
+Longer accuracy challenges.
+
+### **How the actual gameplay should work**
+
+1. Player selects a vehicle.
+2. Player chooses difficulty and race duration.
+3. An opponent appears in the other lane.
+4. A countdown starts: 3, 2, 1, GO!
+5. A passage appears on the screen.
+6. Every correctly typed character moves the player's vehicle forward.
+7. The opponent moves according to a defined speed profile.
+8. Mistakes affect accuracy and scoring, but should not make the game frustrating.
+9. First vehicle to the finish line wins.
+10. A detailed typing performance report appears.
+
+**Important:** Vehicle movement must be driven by actual typing performance, not just a decorative animation. This is what makes the game meaningful.
+
+# **3. Complete premium application prompt**
+
+I recommend using **TYPE RUSH** as the working name. You can rename it later.
+
+The following prompt is designed for Lovable, Google AI Studio or another AI app builder. It is intentionally detailed because simply asking an AI builder to create a typing game often produces the same generic dashboard, tiny text and repetitive cards.
+
+Copy the complete prompt
+
+# Build TYPE RUSH — A Premium Typing Racing Game Platform
+
+Act as a senior product designer, AAA racing-game UI/UX designer, frontend architect and full-stack engineer.
+
+Build a complete, production-ready web application named **TYPE RUSH**.
+
+Tagline: **Race Your Fingers. Rule The Road.**
+
+This is NOT a normal typing test website. It is a premium, interactive typing improvement game where users compete in vehicle races. Their real typing speed and accuracy determine how fast their vehicles move.
+
+Study the best ideas from Monkeytype, Nitro Type, TypeRacer, Keybr, TypingClub and 10FastFingers. Combine their useful features, but create a completely original identity, interface and gameplay experience. Do not copy their designs.
+
+## 1. VISUAL IDENTITY — MOST IMPORTANT
+
+I do not want a typical AI-generated website.
+
+Avoid:
+
+- Generic AI dashboard templates.
+- Repetitive rounded cards everywhere.
+- Plain white backgrounds.
+- Excessive gradients and purple-blue AI colors.
+- Tiny text and weak visual hierarchy.
+- Generic icons instead of proper vehicle graphics.
+- Excessive glassmorphism and unnecessary animations.
+- Empty sections and decorative features that do nothing.
+
+Create an original, premium racing-game-inspired interface.
+
+Design direction:
+
+- Premium motorsport meets modern productivity software.
+- Deep midnight navy / charcoal background.
+- Electric orange, racing red, warm yellow and controlled cyan accents.
+- Beautiful contrasting typography.
+- Large, readable text throughout the application.
+- Bold headings and clean body typography.
+- Carefully designed spacing and alignment.
+- High-quality vehicle illustrations or 3D-style vehicle assets.
+- Cinematic racing environments and track backgrounds.
+- Smooth transitions and purposeful animations.
+- Professional desktop, tablet and mobile layouts.
+
+Use a consistent design system. Suggested typography: Inter, Manrope or Space Grotesk for UI and a clear monospace font for typing exercises.
+
+The application must look like a real commercial gaming product, not a student project or an AI template.
+
+## 2. MAIN NAVIGATION
+
+Create a polished navigation system with:
+
+- Home
+- Play Race
+- Practice
+- Challenges
+- Garage
+- Leaderboard
+- My Progress
+- Profile
+- Settings
+
+Include a prominent Play Now button.
+
+For desktop, use a premium sidebar or compact top navigation, depending on the page. For mobile, use a proper responsive navigation bar.
+
+## 3. HOME PAGE
+
+Create an impressive landing dashboard.
+
+Include:
+
+- Welcome message.
+- User's current level and rank.
+- Current typing speed (WPM).
+- Accuracy percentage.
+- Total races.
+- Wins and losses.
+- Best personal speed.
+- Daily practice streak.
+- Experience points.
+- Current selected vehicle.
+
+Main hero section:\
+Show an attractive racing track with two vehicles ready to compete. Use a large headline:
+
+"Your Keyboard. Your Engine. Your Victory."
+
+Subheading:\
+"Turn every keystroke into speed. Train smarter. Race faster."
+
+Primary button: START RACING.
+
+Secondary button: IMPROVE MY SPEED.
+
+Include:
+
+- Daily typing challenge.
+- Continue practice.
+- Recent race history.
+- Weekly performance graph.
+- Personal best indicator.
+- Recommended next challenge.
+
+All statistics must come from actual user records. New accounts should show a genuine empty state, not fabricated activity or fake achievements.
+
+## 4. VEHICLE RACING GAME — CORE FEATURE
+
+This is the most important part of the application.
+
+Create a visually impressive, interactive racing arena.
+
+Vehicle categories:
+
+A. TRAIN RACING
+
+- Passenger train.
+- High-speed express train.
+- Bullet train.
+- Advanced futuristic train.
+
+B. CAR RACING
+
+- Sports cars.
+- Racing cars.
+- Supercars.
+- Advanced performance cars.
+
+C. BIKE RACING
+
+- Street bikes.
+- Racing motorcycles.
+- Superbikes.
+
+D. BUS RACING
+
+- City buses.
+- Luxury coaches.
+- Express buses.
+
+Each vehicle should have unique artwork, animations and unlockable customization.
+
+Do not simply show a vehicle emoji. Use high-quality SVG, original illustrations, 3D assets or licensed game assets.
+
+### Race setup
+
+Before starting, allow players to select:
+
+Vehicle category, specific vehicle, difficulty, opponent type, race mode, typing text type and duration.
+
+Available durations:
+
+- 15 seconds
+- 30 seconds
+- 60 seconds
+- 120 seconds
+- Custom duration
+
+Difficulty:
+
+- Beginner
+- Easy
+- Medium
+- Hard
+- Expert
+- Custom
+
+Opponent modes:
+
+- Practice Ghost
+- CPU Racer
+- Real Multiplayer (only when the backend multiplayer functionality is implemented).
+
+### Racing screen
+
+Create a cinematic racing interface.
+
+Display:
+
+- Player's vehicle in lane one.
+- Opponent's vehicle in lane two.
+- Racing track.
+- Start and finish lines.
+- Countdown animation: 3, 2, 1, GO!
+- Current race timer.
+- Live WPM.
+- Accuracy.
+- Correct characters.
+- Incorrect characters.
+- Progress percentage.
+- Opponent's progress.
+- Current position.
+- Race status.
+
+Below the racing arena, show a large, readable typing passage.
+
+The typing experience must be smooth and responsive.
+
+Typing rules:
+
+- Highlight correctly typed characters in a success color.
+- Highlight incorrect characters in red.
+- Show the current character with a visible cursor.
+- Automatically scroll the passage as the player progresses.
+- Prevent accidental text selection and unwanted browser shortcuts.
+- Support backspace corrections.
+- Use real keyboard input and calculate the actual results.
+- Provide a restart option with confirmation.
+
+### Actual vehicle movement
+
+Implement a real typing-based movement engine.
+
+Correct characters advance the vehicle.\
+Incorrect characters affect accuracy and scoring.\
+Typing speed controls the rate of progress.\
+Vehicle movement must be smoothly animated and tied to actual progress.
+
+The opponent must have a defined and reproducible speed profile.
+
+In Practice Ghost mode, use the player's previously recorded performance.\
+In CPU mode, generate an opponent profile based on the selected difficulty and clearly label it as a computer opponent.
+
+Never display fake human opponents or claim that a CPU is a real player.
+
+The race must have a real start, gameplay state, finish condition and results.
+
+## 5. FAIR TYPING SCORING ENGINE
+
+Implement genuine typing calculations.
+
+Calculate:
+
+WPM = (Correct Characters / 5) / Time in Minutes
+
+Accuracy = (Correct Keystrokes / Total Keystrokes) × 100
+
+Also calculate:
+
+- Gross WPM.
+- Net WPM.
+- Accuracy.
+- Error count.
+- Correct words.
+- Incorrect words.
+- Characters per minute.
+- Typing consistency.
+- Race completion time.
+
+Use a clearly defined scoring system and apply it consistently.
+
+Do not reward random key pressing.
+
+Keep typing performance and race position as separate metrics. A player should understand why they won or lost.
+
+## 6. PRACTICE CENTER
+
+Build a proper typing training system.
+
+Practice categories:
+
+- Beginner typing.
+- Home row practice.
+- Individual letters.
+- Difficult words.
+- Common English words.
+- Sentences.
+- Paragraphs.
+- Numbers.
+- Punctuation.
+- Custom text.
+- Coding practice.
+
+Add difficulty-based lessons.
+
+Implement adaptive practice:
+
+- Identify frequently mistyped characters.
+- Identify slow letters and letter combinations.
+- Recommend exercises based on actual previous results.
+- Give additional practice to weak areas.
+- Track improvement over time.
+
+Practice modes:
+
+- Free typing.
+- Timed typing.
+- Word-count typing.
+- Accuracy challenge.
+- Speed challenge.
+- Endurance challenge.
+
+All exercises must use actual text datasets, not randomly repeated placeholder sentences.
+
+## 7. CHALLENGES AND ACHIEVEMENTS
+
+Create a proper achievement system.
+
+Examples:
+
+- First Race.
+- Speed Starter.
+- 30 WPM Club.
+- 50 WPM Club.
+- 80 WPM Club.
+- 100 WPM Elite.
+- Accuracy Master.
+- Perfect Accuracy.
+- Five Race Wins.
+- Seven-Day Streak.
+- Typing Champion.
+
+Daily missions:
+
+- Complete three races.
+- Improve your best WPM.
+- Reach 95% accuracy.
+- Practice for five minutes.
+- Complete one accuracy challenge.
+
+Reward users with XP, coins and unlockable cosmetics.
+
+Rewards must be awarded only after the actual conditions are met. Prevent duplicate rewards.
+
+## 8. GARAGE AND VEHICLE CUSTOMIZATION
+
+Create a premium vehicle garage.
+
+Users can:
+
+- View unlocked vehicles.
+- Select their active vehicle.
+- Unlock new vehicles through real achievements.
+- Earn coins through completed activities.
+- Customize vehicle paint.
+- Select racing decals.
+- Choose wheels and visual effects.
+- Preview vehicle appearance before purchasing with earned coins.
+
+Each vehicle should have:
+
+- Name.
+- Category.
+- Unlock requirements.
+- Price in in-game coins, if applicable.
+- Ownership status.
+- Customization options.
+
+Persist vehicle ownership and selected customization in the database.
+
+Do not provide fake purchases or payment functionality.
+
+## 9. LEADERBOARD
+
+Create:
+
+- Global leaderboard.
+- Weekly leaderboard.
+- Monthly leaderboard.
+- Friends leaderboard, when friends functionality exists.
+- Highest WPM.
+- Best accuracy.
+- Most race wins.
+
+Use actual verified user records.
+
+Prevent duplicate submissions and obvious score manipulation. Validate race results on the server wherever possible.
+
+Show a genuine empty state if no qualifying users exist.
+
+## 10. RESULTS PAGE
+
+After every race or test, show an impressive results screen.
+
+Display:
+
+- WIN / LOSS / COMPLETED.
+- Player vehicle and opponent.
+- Final race time.
+- Net WPM.
+- Gross WPM.
+- Accuracy.
+- Correct characters.
+- Incorrect characters.
+- Correct words.
+- Mistakes.
+- Consistency.
+- XP earned.
+- Coins earned.
+- Personal best comparison.
+
+Include a speed-over-time graph.
+
+Show typing mistakes and the most difficult words.
+
+Provide:
+
+- Race Again.
+- Practice My Mistakes.
+- Try a Harder Level.
+- Back to Dashboard.
+
+Save all completed sessions to the user's account.
+
+## 11. MY PROGRESS ANALYTICS
+
+Build a meaningful performance dashboard.
+
+Charts:
+
+- WPM improvement over time.
+- Accuracy trends.
+- Daily practice duration.
+- Weekly performance.
+- Race wins and losses.
+- Vehicle usage.
+- Frequently mistyped characters.
+
+Include:
+
+- Personal best.
+- Average WPM.
+- Average accuracy.
+- Total typing time.
+- Total characters typed.
+- Total races.
+- Current streak.
+- Longest streak.
+
+Allow users to filter by day, week and month.
+
+Never generate random graph values. Empty accounts should display useful instructions instead.
+
+## 12. AUTHENTICATION AND DATABASE
+
+Build a fully functional backend.
+
+Preferred stack:
+
+- React + TypeScript.
+- Tailwind CSS.
+- High-quality reusable components.
+- Supabase Authentication.
+- PostgreSQL database.
+- Supabase Realtime for multiplayer.
+- Supabase Storage for uploaded avatars and vehicle assets where necessary.
+
+Implement:
+
+- Sign up.
+- Login.
+- Logout.
+- Password reset.
+- User profile.
+- Secure session management.
+- Persistent progress.
+- Race history.
+- Achievements.
+- XP and coin balances.
+- Vehicle ownership.
+- Settings.
+
+Suggested database tables:
+
+- profiles
+- race_sessions
+- race_participants
+- typing_results
+- vehicles
+- user_vehicles
+- achievements
+- user_achievements
+- daily_challenges
+- challenge_completions
+- user_settings
+- multiplayer_rooms
+
+Add proper foreign keys, indexes, validation and Row Level Security policies.
+
+Users must only be able to modify their own protected records. Never expose Supabase service-role keys in frontend code.
+
+Guest users may try a practice race, but saved progress should require an account.
+
+## 13. REAL MULTIPLAYER
+
+Implement multiplayer as a real feature, not a visual placeholder.
+
+Features:
+
+- Create race room.
+- Join using room code.
+- Invite a friend.
+- Player-ready status.
+- Synchronized countdown.
+- Live typing progress.
+- Live opponent movement.
+- Race completion.
+- Final results.
+
+Use Supabase Realtime or another appropriate real-time transport.
+
+Synchronize race state through the backend. Validate submitted results and handle disconnects, reconnections and abandoned rooms.
+
+If multiplayer is not fully configured, show it as coming soon rather than presenting a nonfunctional button.
+
+## 14. SOUND AND ANIMATIONS
+
+Add optional:
+
+- Countdown sound.
+- Race start sound.
+- Engine sound.
+- Typing feedback.
+- Victory sound.
+- Defeat sound.
+- Achievement notification.
+
+Add:
+
+- Smooth vehicle acceleration.
+- Track movement.
+- Countdown transitions.
+- Finish-line animation.
+- Victory celebration.
+- Subtle dashboard transitions.
+
+Provide sound and animation controls in settings. Respect reduced-motion preferences.
+
+## 15. SETTINGS
+
+Include:
+
+- Light and dark themes.
+- Sound on/off.
+- Animation preferences.
+- Typing font size.
+- Typing text size.
+- Cursor preferences.
+- Keyboard shortcuts.
+- Language preferences.
+- Account management.
+
+Default to the premium dark racing theme.
+
+## 16. RESPONSIVENESS AND ACCESSIBILITY
+
+The application must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+The typing screen should adapt to mobile keyboards and touch input. Do not pretend a mobile touch keyboard provides the same experience as a physical keyboard.
+
+Use accessible contrast, keyboard navigation, clear focus states and readable text.
+
+IMPORTANT: Do not use tiny typography. Make all important labels, numbers, buttons, navigation and typing passages comfortably readable. Use a strong typographic hierarchy.
+
+## 17. FUNCTIONALITY RULES
+
+This must be a real application, not a static UI prototype.
+
+Every button must perform its intended action.
+
+Every game must be playable.
+
+Every test must calculate real typing results.
+
+Every result must be saved correctly.
+
+Every chart must use actual database records.
+
+Every unlock must have real conditions.
+
+Every user must have isolated account data.
+
+Do not:
+
+- Use hardcoded dashboard statistics.
+- Use fabricated race histories.
+- Use random leaderboard names.
+- Use fake multiplayer opponents.
+- Use placeholder API responses.
+- Create nonfunctional buttons.
+- Pretend a database is connected when it is not.
+
+Seed only legitimate application content such as vehicle catalogues, typing passages, difficulty configurations and achievement definitions. Never seed fake user activity.
+
+Provide proper loading states, error messages, empty states and success feedback.
+
+## 18. DEVELOPMENT PRIORITY
+
+Build in this order:
+
+Phase 1:
+
+- Premium design system.
+- Landing page.
+- Authentication.
+- Dashboard.
+- Vehicle selection.
+- Fully playable solo racing engine.
+- Real WPM and accuracy calculations.
+- Results page.
+
+Phase 2:
+
+- Practice center.
+- User progress.
+- Race history.
+- Achievements.
+- Garage.
+- XP and coins.
+
+Phase 3:
+
+- Leaderboards.
+- Multiplayer rooms.
+- Real-time races.
+- Server-side validation.
+
+Phase 4:
+
+- Performance optimization.
+- Mobile responsiveness.
+- Security checks.
+- Accessibility.
+- Final UI polish.
+
+Do not build only the landing page. Implement the actual working game.
+
+First establish the database and application architecture, then build and connect each feature.
+
+## FINAL QUALITY REQUIREMENT
+
+The finished application must feel like a polished, premium racing game combined with a professional typing improvement platform.
+
+The racing experience is the heart of the product. The user must genuinely feel that their typing skills control their vehicle.
+
+Create an original visual identity, beautiful vehicle environments, readable typography, impressive results screens and a consistent design language across every page.
+
+Make it professional enough to showcase as a serious full-stack portfolio project and deploy as a real public web application.
+
+# **4. My recommended UI design direction**
+
+I would avoid making every page look like a dashboard. Each section should have its own visual personality while maintaining one design system.
+
+[Xenon Racer Review - PlayStation Universe](https://images.openai.com/static-rsc-4/yhvxL0sbqVMPHdfWnXOx4deyEzNJbJ35LMLLedZTF3eJsXpR5F7vhTU3lNyngINIGRTTvuMSj_K1yLyR7ojpV10dED_0-jva8MJFn8OIX4bJOEaIJfYw3iuLXIdBmQvErIKfYKXWauYMh3TJw-XxundNnoGsBYM4R14yw9zMVnA?purpose=inline)
+
+**Garage**
+
+Large vehicle previews, paint customization and unlocks.
+
+[GRID Autosport | BuPP](https://images.openai.com/static-rsc-4/er1vmRbFSFiwHXLCkGwRdvfN2yZlmpHqkg_iipH7-w_lVFG3VMHhYsWw5FHZP36RiejvrVBcjH4_uxbs7z_HM0OMcGZGWSDKQYvgn_cXUS2ypDKF96iC--Jj7ViqvQHf0sRq-zjpwwjafab3UsakUhIpr1eu-MrdumRC3KAQf3s?purpose=inline)
+
+**Race arena**
+
+Cinematic track, two lanes, live progress and countdown.
+
+[Schulup – Smart School Management & Learning System for Nigerian Schools](https://images.openai.com/static-rsc-4/NP9zFvCiOgWTp8xRz5w0OY_2RvEYnitMhMuVCuiH8dhfAJEMDI-T1WuhtT3kpDOkY1Ybbz34BaQHn7n7dUYQy3XYoPnpwpjka38qrIm3oIHPup1nhMgNEeVrWg_RidZ7WlUjC-kQ38452e9uo0rVAQ9gdgn5Pl59zocfnjok3BM?purpose=inline)
+
+**Performance**
+
+Large statistics, charts and typing improvement.
+
+[首都高バトル2025プレイ記録【久遠のポラリス再会編】R35に乗り換えた宿敵との湾岸直線勝負！異国のプリンセスを突破し三つ巴の乱戦へ - 日々綴](https://images.openai.com/static-rsc-4/KMyKr3sJZv0TTwHqXB4p-hTcJY7k1YlDIxrxi81Vs9Y8vIG9GHAguF7T9E-9LzWoVqfswLHjgwjiVn6AvBAzA7t-UVgjxfDQ5x2FkQcXBCyQKiQ5THjVeo6rIXQW_pmLrvViXFrZC8q_UVWAmq6M52PeKatdCkBMekTZKLjlZJ0?purpose=inline)
+
+**Race results**
+
+Victory screen, WPM, accuracy and achievements.
+
+# **5. Important implementation advice**
+
+Don't ask the AI builder to finish everything in one generation and assume it works.
+
+My recommended development order:
+
+| Priority | Feature                           | Importance |
+| -------- | --------------------------------- | ---------- |
+| 1        | Typing engine + vehicle movement  | Critical   |
+| 2        | Real WPM and accuracy calculation | Critical   |
+| 3        | Solo race with CPU opponent       | Critical   |
+| 4        | Results and saved history         | Critical   |
+| 5        | Authentication and database       | Critical   |
+| 6        | Practice and analytics            | High       |
+| 7        | Garage and achievements           | High       |
+| 8        | Real multiplayer                  | Later      |
+
+**Three things I particularly want you to enforce:**
+
+1. **No fake data:** Only genuine completed sessions should contribute to user statistics.
+2. **Large typography:** The typing passage should be one of the largest and clearest elements on the screen. Never make it tiny.
+3. **Real gameplay:** A vehicle should move according to the player's actual typing performance. An animation that merely looks like racing is not sufficient.
+
+For multiplayer, use Supabase Realtime only after the solo racing engine works properly. A CPU opponent is perfectly suitable for the first release, provided it is clearly identified as a computer-controlled racer.
+
+**My final recommendation:** Make TYPE RUSH a complete, deployable product with a working solo game first, then introduce multiplayer. This will also make a much stronger full-stack portfolio project than a basic typing speed test.
+
+I can also help you build the actual TYPE RUSH application step by step, including its database, racing engine, premium UI and deployment.

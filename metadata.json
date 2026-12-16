@@ -1,0 +1,6 @@
+{
+  "name": "TYPE RUSH",
+  "description": "Race Your Fingers. Rule The Road. A competitive typing-racing game platform where real typing speed and accuracy power your vehicle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
